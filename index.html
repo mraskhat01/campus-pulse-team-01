@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CAMPUS PULSE — афиша университетских мероприятий" />
+  <title>CAMPUS PULSE — университетская афиша</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">CP</span><span>CAMPUS <b>PULSE</b></span></a>
+      <nav><a href="#events">Мероприятия</a><a href="#my-events" id="myEventsLink" hidden>Мои события</a></nav>
+      <div class="account-area"><span id="sessionLabel" class="session-label">Гость</span><button id="authOpen" class="button button-light">Войти</button><button id="logoutBtn" class="button button-light" hidden>Выйти</button></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy"><span class="eyebrow">ТВОЙ КАМПУС. ТВОИ СОБЫТИЯ.</span><h1>Будь в центре<br><em>университетской</em> жизни.</h1><p>Находи интересные события, знакомься с людьми и создавай собственные мероприятия.</p><a class="button button-primary" href="#events">Смотреть мероприятия <span>→</span></a></div>
+        <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-date"><span>30</span><small>NOV<br>2026</small></div><div class="hero-note">IDEAS<br>MEET<br>PEOPLE<span>✦</span></div></div>
+      </section>
+      <section id="events" class="section">
+        <div class="section-heading"><div><span class="eyebrow">ОТКРЫВАЙ НОВОЕ</span><h2>Ближайшие события</h2></div><span id="eventCount" class="count-label">Загрузка…</span></div>
+        <div class="toolbar"><input id="searchInput" type="search" placeholder="Поиск по названию…" aria-label="Поиск по названию"><select id="categoryFilter" aria-label="Категория"><option value="all">Все категории</option><option>Образование</option><option>Культура</option><option>Спорт</option><option>Технологии</option><option>Развлечения</option><option>Другое</option></select><select id="sortSelect" aria-label="Сортировка"><option value="soon">Сначала ближайшие</option><option value="latest">Сначала новые</option></select><label class="toggle"><input id="futureOnly" type="checkbox" checked><span>Только будущие</span></label><button id="retryBtn" class="button button-light">Обновить</button></div>
+        <div id="statusMessage" class="status-message" role="status"></div><div id="eventsGrid" class="events-grid"></div>
+      </section>
+      <section id="my-events" class="section my-section" hidden><div class="section-heading"><div><span class="eyebrow">ВАШ ПРОФИЛЬ</span><h2>Мои события</h2></div><button id="createEventBtn" class="button button-primary">＋ Создать событие</button></div><div id="myEventsGrid" class="events-grid"></div></section>
+    </main>
+    <footer><a class="brand" href="#"><span class="brand-mark">CP</span><span>CAMPUS <b>PULSE</b></span></a><span>Практическая работа №13 · Современное визуальное программирование</span></footer>
+  </div>
+
+  <dialog id="authDialog" class="modal"><form id="authForm" class="modal-card"><button type="button" class="close-modal" data-close="authDialog">×</button><span class="eyebrow">РАДЫ ВАС ВИДЕТЬ</span><h2 id="authTitle">Вход в аккаунт</h2><label>Email<input id="authEmail" type="email" required autocomplete="email" placeholder="name@example.com"></label><label>Пароль<input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Минимум 6 символов"></label><p id="authMessage" class="form-message"></p><button id="authSubmit" class="button button-primary" type="submit">Войти</button><p class="switch-auth"><span id="authSwitchText">Нет аккаунта?</span> <button id="authSwitch" type="button" class="text-button">Зарегистрироваться</button></p></form></dialog>
+
+  <dialog id="eventDialog" class="modal"><form id="eventForm" class="modal-card"><button type="button" class="close-modal" data-close="eventDialog">×</button><span class="eyebrow">СОЗДАЙ СВОЁ СОБЫТИЕ</span><h2 id="eventDialogTitle">Новое мероприятие</h2><input id="eventId" type="hidden"><label>Название<input id="eventTitle" required minlength="5" maxlength="80" placeholder="Например, День открытых дверей"></label><label>Описание<textarea id="eventDescription" required minlength="15" maxlength="600" rows="4" placeholder="Расскажите о мероприятии"></textarea></label><div class="form-row"><label>Категория<select id="eventCategory" required><option>Образование</option><option>Культура</option><option>Спорт</option><option>Технологии</option><option>Развлечения</option><option>Другое</option></select></label><label>Дата и время<input id="eventDate" type="datetime-local" required></label></div><label>Место проведения<input id="eventLocation" required maxlength="160" placeholder="Корпус, аудитория или адрес"></label><label>Оформление<select id="eventCover"><option value="violet">Фиолетовый</option><option value="blue">Синий</option><option value="orange">Оранжевый</option><option value="green">Зелёный</option></select></label><label>Статус<select id="eventStatus"><option value="published">Опубликовано</option><option value="draft">Черновик</option><option value="cancelled">Отменено</option></select></label><p id="eventMessage" class="form-message"></p><button class="button button-primary" type="submit">Сохранить событие</button></form></dialog>
+
+  <dialog id="detailDialog" class="modal"><div class="modal-card"><button type="button" class="close-modal" data-close="detailDialog">×</button><span id="detailCategory" class="eyebrow"></span><h2 id="detailTitle"></h2><p id="detailDescription"></p><div class="detail-meta"><p id="detailDate"></p><p id="detailLocation"></p><p id="detailMembers"></p></div><p id="detailMessage" class="form-message"></p><div class="detail-actions"><button id="joinBtn" class="button button-primary">Записаться</button><button id="editBtn" class="button button-light" hidden>Изменить</button><button id="deleteBtn" class="button button-danger" hidden>Удалить</button></div></div></dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
